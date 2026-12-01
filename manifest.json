@@ -4,10 +4,10 @@
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#09090a",
-  "theme_color": "#00ff88",
+  "theme_color": "#ff1e42",
   "icons": [
     {
-      "src": "https://via.placeholder.com/512/09090a/00ff88?text=FURIA",
+      "src": "https://via.placeholder.com/512/09090a/ff1e42?text=FURIA",
       "sizes": "512x512",
       "type": "image/png"
     }

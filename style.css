@@ -17,24 +17,32 @@ body {
 .nav-bar {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     padding: 10px;
     background-color: #121214;
     border-bottom: 1px solid #1f1f23;
 }
 
-#btn-home {
+.nav-bar button {
     background: #1f1f23;
     color: #ff1e42;
     border: none;
     border-radius: 6px;
-    padding: 8px 12px;
-    font-size: 18px;
+    padding: 8px 11px;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.nav-bar button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }
 
 #url-input {
     flex: 1;
+    min-width: 0;
     background-color: #09090a;
     color: #ffffff;
     border: 1px solid #29292e;
@@ -49,13 +57,10 @@ body {
 }
 
 #btn-go {
-    background-color: #ff1e42;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    padding: 10px 16px;
-    font-weight: bold;
-    cursor: pointer;
+    background-color: #ff1e42 !important;
+    color: #ffffff !important;
+    padding: 10px 14px !important;
+    font-size: 14px !important;
 }
 
 #viewport {
@@ -80,10 +85,10 @@ body {
 
 .logo {
     color: #ff1e42;
-    font-size: 2.5rem;
-    letter-spacing: 4px;
+    font-size: 2.6rem;
+    letter-spacing: 5px;
     margin-bottom: 6px;
-    text-shadow: 0 0 15px rgba(255, 30, 66, 0.35);
+    text-shadow: 0 0 18px rgba(255, 30, 66, 0.4);
 }
 
 .subtitle {
@@ -92,11 +97,11 @@ body {
     margin-bottom: 24px;
 }
 
-/* Estilo da Barra de Pesquisa Central */
+/* Barra de Pesquisa Central com Seletor */
 .search-box {
     display: flex;
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
     margin-bottom: 28px;
     border: 1px solid #ff1e42;
     border-radius: 8px;
@@ -104,12 +109,25 @@ body {
     background-color: #121214;
 }
 
+#search-engine {
+    background-color: #1a1a1e;
+    color: #ff1e42;
+    border: none;
+    border-right: 1px solid #29292e;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: bold;
+    outline: none;
+    cursor: pointer;
+}
+
 #dashboard-search {
     flex: 1;
+    min-width: 0;
     background: transparent;
     border: none;
     color: #ffffff;
-    padding: 12px 14px;
+    padding: 12px 12px;
     font-size: 15px;
     outline: none;
 }
@@ -118,7 +136,7 @@ body {
     background-color: #ff1e42;
     color: #ffffff;
     border: none;
-    padding: 0 18px;
+    padding: 0 16px;
     font-weight: bold;
     font-size: 14px;
     cursor: pointer;
@@ -133,7 +151,7 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
 }
 
 .card {

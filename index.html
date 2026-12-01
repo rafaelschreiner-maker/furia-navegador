@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090a">
+    <title>FURIA Browser</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="nav-bar">
+        <button id="btn-home" title="Início">⌂</button>
+        <input type="text" id="url-input" placeholder="Pesquisar ou digitar URL..." value="furia://dashboard">
+        <button id="btn-go">IR</button>
+    </header>
+
+    <main id="viewport">
+        <!-- Tela Inicial (Dashboard) -->
+        <section id="dashboard" class="active">
+            <h1 class="logo">FURIA</h1>
+            <p class="subtitle">Navegador Web Rápido</p>
+            <div class="shortcuts">
+                <button class="card" data-url="https://www.wikipedia.org">Wikipedia</button>
+                <button class="card" data-url="https://www.bing.com">Bing Busca</button>
+                <button class="card" data-url="https://github.com" data-external="true">GitHub ↗</button>
+                <button class="card" data-url="https://www.youtube.com" data-external="true">YouTube ↗</button>
+            </div>
+        </section>
+
+        <!-- Visualizador de Páginas -->
+        <iframe id="web-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

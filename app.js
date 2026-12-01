@@ -5,8 +5,13 @@ const dashboard = document.getElementById('dashboard');
 const webFrame = document.getElementById('web-frame');
 const cards = document.querySelectorAll('.card');
 
+// Elementos da barra de pesquisa central
+const dashboardSearch = document.getElementById('dashboard-search');
+const btnDashboardSearch = document.getElementById('btn-dashboard-search');
+
 function showDashboard() {
     urlInput.value = 'furia://dashboard';
+    dashboardSearch.value = '';
     webFrame.classList.remove('active');
     webFrame.src = 'about:blank';
     dashboard.classList.add('active');
@@ -20,7 +25,6 @@ function navigateTo(rawUrl, forceExternal = false) {
         return;
     }
 
-    // Adiciona https:// ou transforma em busca no Bing (aceita iframe)
     if (!target.startsWith('http://') && !target.startsWith('https://')) {
         if (target.includes('.') && !target.includes(' ')) {
             target = 'https://' + target;
@@ -45,6 +49,15 @@ btnGo.addEventListener('click', () => navigateTo(urlInput.value));
 urlInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
         navigateTo(urlInput.value);
+    }
+});
+
+// Eventos da barra de pesquisa central
+btnDashboardSearch.addEventListener('click', () => navigateTo(dashboardSearch.value));
+
+dashboardSearch.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        navigateTo(dashboardSearch.value);
     }
 });
 

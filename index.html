@@ -10,6 +10,8 @@
 </head>
 <body>
     <header class="nav-bar">
+        <button id="btn-back" title="Voltar" disabled>←</button>
+        <button id="btn-forward" title="Avançar" disabled>→</button>
         <button id="btn-home" title="Início">⌂</button>
         <input type="text" id="url-input" placeholder="Pesquisar ou digitar URL..." value="furia://dashboard">
         <button id="btn-go">IR</button>
@@ -21,8 +23,13 @@
             <h1 class="logo">FURIA</h1>
             <p class="subtitle">Navegador Web Rápido</p>
 
-            <!-- Nova Barra de Pesquisa Central -->
+            <!-- Barra de Pesquisa Central com Seletor de Buscador -->
             <div class="search-box">
+                <select id="search-engine" title="Escolher buscador">
+                    <option value="bing" selected>Bing</option>
+                    <option value="wikipedia">Wiki</option>
+                    <option value="google">Google ↗</option>
+                </select>
                 <input type="text" id="dashboard-search" placeholder="Pesquisar na web...">
                 <button id="btn-dashboard-search">Buscar</button>
             </div>

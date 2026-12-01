@@ -25,7 +25,7 @@ body {
 
 #btn-home {
     background: #1f1f23;
-    color: #00ff88;
+    color: #ff1e42;
     border: none;
     border-radius: 6px;
     padding: 8px 12px;
@@ -45,12 +45,12 @@ body {
 }
 
 #url-input:focus {
-    border-color: #00ff88;
+    border-color: #ff1e42;
 }
 
 #btn-go {
-    background-color: #00ff88;
-    color: #09090a;
+    background-color: #ff1e42;
+    color: #ffffff;
     border: none;
     border-radius: 6px;
     padding: 10px 16px;
@@ -79,16 +79,53 @@ body {
 }
 
 .logo {
-    color: #00ff88;
+    color: #ff1e42;
     font-size: 2.5rem;
     letter-spacing: 4px;
     margin-bottom: 6px;
+    text-shadow: 0 0 15px rgba(255, 30, 66, 0.35);
 }
 
 .subtitle {
     color: #8d8d99;
     font-size: 0.9rem;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
+}
+
+/* Estilo da Barra de Pesquisa Central */
+.search-box {
+    display: flex;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 28px;
+    border: 1px solid #ff1e42;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #121214;
+}
+
+#dashboard-search {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 12px 14px;
+    font-size: 15px;
+    outline: none;
+}
+
+#btn-dashboard-search {
+    background-color: #ff1e42;
+    color: #ffffff;
+    border: none;
+    padding: 0 18px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#btn-dashboard-search:active {
+    opacity: 0.85;
 }
 
 .shortcuts {
@@ -101,19 +138,19 @@ body {
 
 .card {
     background-color: #121214;
-    border: 1px solid #00ff88;
-    color: #00ff88;
+    border: 1px solid #ff1e42;
+    color: #ff1e42;
     padding: 16px;
     border-radius: 8px;
     font-weight: bold;
     font-size: 15px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, color 0.2s;
 }
 
 .card:active {
-    background-color: #00ff88;
-    color: #09090a;
+    background-color: #ff1e42;
+    color: #ffffff;
 }
 
 #web-frame {

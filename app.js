@@ -11,7 +11,6 @@ const searchEngine = document.getElementById('search-engine');
 const dashboardSearch = document.getElementById('dashboard-search');
 const btnDashboardSearch = document.getElementById('btn-dashboard-search');
 
-// Histórico de navegação interno
 let historyStack = ['furia://dashboard'];
 let historyIndex = 0;
 
@@ -25,14 +24,13 @@ function buildSearchUrl(query) {
     const encoded = encodeURIComponent(query);
 
     if (engine === 'wikipedia') {
-        return { url: `https://pt.wikipedia.org/w/index.php?search=${encoded}`, external: false };
+        return `https://pt.wikipedia.org/w/index.php?search=${encoded}`;
     }
-    if (engine === 'google') {
-        // Google bloqueia iframe na web, então abre em nova aba externa
-        return { url: `https://www.google.com/search?q=${encoded}`, external: true };
+    if (engine === 'mojeek') {
+        return `https://www.mojeek.com/search?q=${encoded}`;
     }
-    // Padrão: Bing (funciona dentro da tela)
-    return { url: `https://www.bing.com/search?q=${encoded}`, external: false };
+    // Padrão: Bing (abre direto na tela)
+    return `https://www.bing.com/search?q=${encoded}`;
 }
 
 function renderState(targetUrl) {
@@ -51,7 +49,7 @@ function renderState(targetUrl) {
     updateNavButtons();
 }
 
-function navigateTo(rawInput, forceExternal = false) {
+function navigateTo(rawInput) {
     let input = rawInput.trim();
 
     if (!input || input === 'furia://dashboard') {
@@ -65,23 +63,16 @@ function navigateTo(rawInput, forceExternal = false) {
     }
 
     let finalUrl = input;
-    let openExternal = forceExternal;
 
     if (!input.startsWith('http://') && !input.startsWith('https://')) {
         if (input.includes('.') && !input.includes(' ')) {
             finalUrl = 'https://' + input;
         } else {
-            const searchObj = buildSearchUrl(input);
-            finalUrl = searchObj.url;
-            openExternal = openExternal || searchObj.external;
+            finalUrl = buildSearchUrl(input);
         }
     }
 
-    if (openExternal) {
-        window.open(finalUrl, '_blank');
-        return;
-    }
-
+    // Sempre carrega dentro do FURIA, sem abrir abas externas
     historyStack = historyStack.slice(0, historyIndex + 1);
     historyStack.push(finalUrl);
     historyIndex++;
@@ -117,12 +108,11 @@ dashboardSearch.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') navigateTo(dashboardSearch.value);
 });
 
-// Atalhos do Dashboard
+// Atalhos do Dashboard (todos abrem direto na tela)
 cards.forEach(card => {
     card.addEventListener('click', () => {
         const url = card.getAttribute('data-url');
-        const external = card.getAttribute('data-external') === 'true';
-        navigateTo(url, external);
+        navigateTo(url);
     });
 });
 

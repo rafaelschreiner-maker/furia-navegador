@@ -23,27 +23,28 @@
             <h1 class="logo">FURIA</h1>
             <p class="subtitle">Navegador Web Rápido</p>
 
-            <!-- Barra de Pesquisa Central com Seletor de Buscador -->
+            <!-- Barra de Pesquisa Central (100% na mesma tela) -->
             <div class="search-box">
                 <select id="search-engine" title="Escolher buscador">
                     <option value="bing" selected>Bing</option>
                     <option value="wikipedia">Wiki</option>
-                    <option value="google">Google ↗</option>
+                    <option value="mojeek">Mojeek</option>
                 </select>
                 <input type="text" id="dashboard-search" placeholder="Pesquisar na web...">
                 <button id="btn-dashboard-search">Buscar</button>
             </div>
 
+            <!-- Atalhos que abrem direto na tela -->
             <div class="shortcuts">
-                <button class="card" data-url="https://www.wikipedia.org">Wikipedia</button>
                 <button class="card" data-url="https://www.bing.com">Bing Busca</button>
-                <button class="card" data-url="https://github.com" data-external="true">GitHub ↗</button>
-                <button class="card" data-url="https://www.youtube.com" data-external="true">YouTube ↗</button>
+                <button class="card" data-url="https://pt.wikipedia.org">Wikipedia</button>
+                <button class="card" data-url="https://www.mojeek.com">Mojeek Web</button>
+                <button class="card" data-url="https://archive.org">Internet Archive</button>
             </div>
         </section>
 
-        <!-- Visualizador de Páginas -->
-        <iframe id="web-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        <!-- Visualizador de Páginas Interno -->
+        <iframe id="web-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation"></iframe>
     </main>
 
     <script src="app.js"></script>
